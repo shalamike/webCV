@@ -16,7 +16,7 @@ public class City {
     private String name;
 
     @ManyToOne
-    @JoinColumn(name = "countryCode", nullable = false)
+    @JoinColumn(name = "country_code", nullable = false)
     private Country country;
 
     private String district;

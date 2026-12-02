@@ -8,6 +8,7 @@ import jakarta.persistence.*;
 import java.util.Objects;
 
 @Entity
+@Table(name = "country_language")
 public class CountryLanguage {
 
     @EmbeddedId
@@ -16,11 +17,14 @@ public class CountryLanguage {
 
     @ManyToOne
     @MapsId("countryCode")
-    @JoinColumn(name = "countryCode", nullable = false)
+    @JoinColumn(name = "country_code", nullable = false)
     private Country country;
 
     @Column(insertable = false, updatable = false)
     private String language;
+
+    @Column(name = "is_official", nullable = false)
+    private Boolean isOfficial;
 
     public CountryLanguageId getId() {
         return id;
@@ -55,8 +59,6 @@ public class CountryLanguage {
         return percentage;
     }
 
-    @Column(nullable = false)
-    private Boolean isOfficial;
 
     private Float percentage;
 
