@@ -21,7 +21,7 @@ public class CountryLanguageService {
 
 
     public Optional<?> findLanguagesByCountryName(String country){
-        return handleErrorsOrReturn(countryLanguageRepository.findLanguagesByCountryName(country), objectType);
+        return handleErrorsOrReturn(() ->countryLanguageRepository.findLanguagesByCountryName(country), objectType);
     }
 
     public Optional<?> findOfficialLanguageAndSpokenInCountry(String country){

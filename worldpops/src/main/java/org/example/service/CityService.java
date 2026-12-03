@@ -20,23 +20,23 @@ public class CityService {
     private CityRepository cityRepository;
 
     public Optional<?> getCitiesByCountryCode(String countryCode) {
-        return handleErrorsOrReturn(cityRepository.findByCountry_Code(countryCode), objectType);
+        return handleErrorsOrReturn(() ->cityRepository.findByCountry_Code(countryCode), objectType);
 
     }
 
     public Optional<?> getCitiesWithPopulationGreaterThan(Integer minPopulation) {
-        return handleErrorsOrReturn(cityRepository.findByPopulationGreaterThan(minPopulation), objectType);
+        return handleErrorsOrReturn(() ->cityRepository.findByPopulationGreaterThan(minPopulation), objectType);
     }
 
     public Optional<?> findCityByName(String city){
-        return handleErrorsOrReturn(cityRepository.findByName(city), objectType);
+        return handleErrorsOrReturn(() ->cityRepository.findByName(city), objectType);
     }
 
     public Optional<?> getCitiesByCountryNameAndPopulationGreaterThan(String countryName, int population){
-        return handleErrorsOrReturn(cityRepository.findCitiesByCountryNameAndPopulationGreaterThan(population,countryName), objectType);
+        return handleErrorsOrReturn(() ->cityRepository.findCitiesByCountryNameAndPopulationGreaterThan(population,countryName), objectType);
     }
 
     public Optional<?> getCitiesByCountryName(String name){
-        return handleErrorsOrReturn(cityRepository.findByCountryName(name), objectType);
+        return handleErrorsOrReturn(() ->cityRepository.findByCountryName(name), objectType);
     }
 }

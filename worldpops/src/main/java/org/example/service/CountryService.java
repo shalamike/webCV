@@ -24,24 +24,24 @@ public class CountryService {
     private CityRepository cityRepository;
 
     public Optional<?> findCountriesByContinent(String continent){
-        return handleErrorsOrReturn(countryRepository.findByContinent(continent), objectType);
+        return handleErrorsOrReturn(() ->countryRepository.findByContinent(continent), objectType);
     }
 
     public Optional<?> findByPopulationGreaterThan(Integer population){
-        return handleErrorsOrReturn(findByPopulationGreaterThan(population), objectType);
+        return handleErrorsOrReturn(() ->findByPopulationGreaterThan(population), objectType);
     }
 
     public Optional<?>findAll(){
-        return handleErrorsOrReturn(Optional.of(countryRepository.findAll()), objectType);
+        return handleErrorsOrReturn(() ->Optional.of(countryRepository.findAll()), objectType);
     }
 
     public Optional<?> findCountryByName(String name){
 
-        return handleErrorsOrReturn(countryRepository.findByName(name), objectType);
+        return handleErrorsOrReturn(() ->countryRepository.findByName(name), objectType);
     }
 
     public Optional<?> findCountriesWhereLanguageIsOfficial(String language){
-        return handleErrorsOrReturn(countryRepository.findCountriesWhereLanguageIsOfficial(language), objectType);
+        return handleErrorsOrReturn(() ->countryRepository.findCountriesWhereLanguageIsOfficial(language), objectType);
     }
 
     public Optional<?> getUrbanPopulationOfCountry(String name){
