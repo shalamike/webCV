@@ -38,15 +38,15 @@ public class Group {
         return createdAt;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Group group)) return false;
-        return getId().equals(group.getId()) && getName().equals(group.getName()) && getCreatedAt().equals(group.getCreatedAt());
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(getId(), getName(), getCreatedAt());
-    }
+//    @Override
+//    public boolean equals(Object o) {
+//        if (this == o) return true;
+//        if (!(o instanceof Group group)) return false;
+//        return getId().equals(group.getId()) && getName().equals(group.getName()) && getCreatedAt().equals(group.getCreatedAt());
+//    }
+//
+//    @Override
+//    public int hashCode() {
+//        return Objects.hash(getId(), getName(), getCreatedAt());
+//    }
 }
