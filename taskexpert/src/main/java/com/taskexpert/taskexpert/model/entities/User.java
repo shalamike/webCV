@@ -1,15 +1,15 @@
 package com.taskexpert.taskexpert.model.entities;
 
-
-import jakarta.persistence.*;
-
-import java.util.Set;
 import jakarta.persistence.*;
 import lombok.Data;
-import java.time.LocalDateTime;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data //automaticlly generates getters and setters and to string methods for us
-@Entity
+import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
+
+@Data
 @Table(name = "users", schema = "todos")
 public class User {
 
@@ -29,36 +29,10 @@ public class User {
     @Column(nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
-    public String getUsername() {
-        return username;
-    }
+    @ManyToMany(mappedBy = "users")
+    private Set<Group> groups = new HashSet<>();
 
-    public void setUsername(String username) {
-        this.username = username;
-    }
+    @ManyToMany(mappedBy = "assignedUsers")
+    private Set<Todo> assignedTodos = new HashSet<>();
 
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getPasswordHash() {
-        return passwordHash;
-    }
-
-    public void setPasswordHash(String passwordHash) {
-        this.passwordHash = passwordHash;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
 }
-

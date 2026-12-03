@@ -1,10 +1,12 @@
 package com.taskexpert.taskexpert.model.entities;
 
-
 import jakarta.persistence.*;
 import lombok.Data;
+
+
 import java.time.LocalDateTime;
-import java.util.Objects;
+import java.util.HashSet;
+import java.util.Set;
 
 @Data
 @Entity
@@ -21,32 +23,16 @@ public class Group {
     @Column(nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
+    @ManyToMany
+    @JoinTable(
+            name = "group_memberships",
+            schema = "todos",
+            joinColumns = @JoinColumn(name = "group_id"),
+            inverseJoinColumns = @JoinColumn(name = "user_id")
+    )
+    private Set<User> users = new HashSet<>();
 
-    public String getName() {
-        return name;
-    }
+    @OneToMany(mappedBy = "group")
+    private Set<Todo> todos = new HashSet<>();
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-//    @Override
-//    public boolean equals(Object o) {
-//        if (this == o) return true;
-//        if (!(o instanceof Group group)) return false;
-//        return getId().equals(group.getId()) && getName().equals(group.getName()) && getCreatedAt().equals(group.getCreatedAt());
-//    }
-//
-//    @Override
-//    public int hashCode() {
-//        return Objects.hash(getId(), getName(), getCreatedAt());
-//    }
 }
