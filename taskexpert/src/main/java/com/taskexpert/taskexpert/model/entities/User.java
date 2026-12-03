@@ -11,6 +11,7 @@ import java.util.Set;
 
 @Data
 @Table(name = "users", schema = "todos")
+@Entity
 public class User {
 
     @Id
