@@ -7,9 +7,12 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
-@Data
+//@Data
+@Getter
+@Setter
 @Table(name = "users", schema = "todos")
 @Entity
 public class User {
@@ -20,6 +23,8 @@ public class User {
 
     @Column(nullable = false, unique = true, length = 50)
     private String username;
+
+
 
     @Column(nullable = false, unique = true, length = 100)
     private String email;
@@ -36,4 +41,15 @@ public class User {
     @ManyToMany(mappedBy = "assignedUsers")
     private Set<Todo> assignedTodos = new HashSet<>();
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof User user)) return false;
+        return Objects.equals(getId(), user.getId()) && Objects.equals(getUsername(), user.getUsername()) && Objects.equals(getEmail(), user.getEmail()) && Objects.equals(getPasswordHash(), user.getPasswordHash()) && Objects.equals(getCreatedAt(), user.getCreatedAt()) && Objects.equals(getGroups(), user.getGroups()) && Objects.equals(getAssignedTodos(), user.getAssignedTodos());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getId(), getUsername(), getEmail(), getPasswordHash(), getCreatedAt(), getGroups(), getAssignedTodos());
+    }
 }
